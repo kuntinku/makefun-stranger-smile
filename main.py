@@ -14,14 +14,18 @@ ENTRY = (
     "coat pocket \u2014 and a total stranger is smiling about it for free."
 )
 
-# The competition gates entry.txt at 1-280 characters (line + newline).
-# Enforced here so an over-long line fails loudly at build time,
+# The competition gates entry.txt at 1-280 characters (line + newline),
+# and the judge reads it as a single sentence. Both are enforced here
+# so an over-long or multi-sentence line fails loudly at build time,
 # not silently on the server.
 MAX_CHARS = 280
 
 
 def main() -> None:
     line = ENTRY.strip()
+    # One sentence: exactly one sentence terminator, at the very end.
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("entry must be exactly one sentence ending in '.'")
     # The gate counts the whole file: line plus its trailing newline.
     text = line + "\n"
     if not 1 <= len(text) <= MAX_CHARS:
